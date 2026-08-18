@@ -49,7 +49,7 @@ const destroy = async (req, res) => {
       const fruit = await Fruit.show(name);
       const result = await fruit.destroy();
 
-      res.sendStatus(204)
+      res.status(204).send(result)
     } catch (err) {
       res.status(404).send({ error: err});
     }
